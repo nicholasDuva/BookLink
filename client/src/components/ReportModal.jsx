@@ -80,50 +80,64 @@ export default function ReportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+      <div className="w-full max-w-md rounded-[4px] bg-white border border-lu-border-strong border-t-4 border-t-lu-crimson p-6 shadow-xl">
         {submitted ? (
           <div className="text-center py-4 space-y-3">
-            <div className="text-4xl">✅</div>
-            <h3 className="text-lg font-bold text-slate-800">Report Logged</h3>
-            <p className="text-sm text-slate-600">
+            <div className="w-11 h-11 mx-auto rounded-full bg-emerald-50 border border-lu-laurel/30 text-lu-laurel flex items-center justify-center">
+              <svg
+                className="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-lu-cobalt">Report Logged</h3>
+            <p className="text-sm text-lu-muted">
               Thank you. Your report has been submitted for moderation review.
             </p>
             <button
               type="button"
               onClick={handleClose}
-              className="mt-4 w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+              className="mt-4 w-full rounded-[2px] bg-lu-cobalt border border-lu-navy py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-lu-navy"
             >
               Done
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex justify-between items-center border-b pb-3">
-              <h3 className="text-lg font-bold text-slate-800">
+            <div className="flex justify-between items-center border-b border-lu-border pb-3">
+              <h3 className="text-lg font-bold text-lu-cobalt">
                 Report Suspicious{" "}
                 {targetType === "profile" ? "Profile" : "Listing"}
               </h3>
               <button
                 type="button"
                 onClick={handleClose}
-                className="text-slate-400 hover:text-slate-600 text-lg"
+                aria-label="Close report modal"
+                className="text-lu-muted hover:text-lu-ink text-lg font-bold px-1"
               >
                 ✕
               </button>
             </div>
 
             {targetTitle && (
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-lu-muted font-medium bg-lu-bg px-3 py-2 border border-lu-border rounded-[2px]">
                 Target:{" "}
-                <span className="text-slate-700 font-semibold">
-                  {targetTitle}
-                </span>
+                <span className="text-lu-ink font-semibold">{targetTitle}</span>
               </p>
             )}
 
             {error && (
-              <div className="p-3 text-xs text-red-700 bg-red-50 rounded-lg border border-red-200">
+              <div className="p-3 text-xs text-lu-crimson bg-red-50 border-l-4 border-lu-crimson">
                 {error}
               </div>
             )}
@@ -131,7 +145,7 @@ export default function ReportModal({
             <div>
               <label
                 htmlFor="reasonCategory"
-                className="block text-xs font-semibold text-slate-700 mb-1"
+                className="block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5"
               >
                 Violation Category *
               </label>
@@ -139,7 +153,7 @@ export default function ReportModal({
                 id="reasonCategory"
                 value={reasonCategory}
                 onChange={(e) => setReasonCategory(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-[2px] border border-lu-border-strong bg-white p-2 text-sm text-lu-ink focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt"
               >
                 <option value="">-- Select a reason --</option>
                 {CATEGORIES.map((cat) => (
@@ -153,7 +167,7 @@ export default function ReportModal({
             <div>
               <label
                 htmlFor="description"
-                className="block text-xs font-semibold text-slate-700 mb-1"
+                className="block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5"
               >
                 Description / Additional Details
               </label>
@@ -163,22 +177,22 @@ export default function ReportModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Provide any context that will help moderators..."
-                className="w-full rounded-lg border border-slate-300 p-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-[2px] border border-lu-border-strong bg-white p-2 text-sm text-lu-ink focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt"
               />
             </div>
 
-            <div className="flex gap-2 pt-2">
+            <div className="flex gap-2 pt-2 border-t border-lu-border">
               <button
                 type="button"
                 onClick={handleClose}
-                className="flex-1 rounded-xl border border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="flex-1 rounded-[2px] border border-lu-border-strong bg-white py-2.5 text-xs font-bold uppercase tracking-wider text-lu-ink hover:bg-lu-bg transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 rounded-xl bg-red-600 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500 disabled:opacity-50"
+                className="flex-1 rounded-[2px] bg-lu-crimson border border-lu-crimson-dark py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-lu-crimson-dark disabled:opacity-50"
               >
                 {loading ? "Submitting..." : "Submit Report"}
               </button>

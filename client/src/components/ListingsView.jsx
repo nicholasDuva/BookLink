@@ -10,11 +10,11 @@ const PAGE_SIZE = 20;
 const CONDITION_OPTIONS = ["New", "Like New", "Good", "Fair", "Poor"];
 
 const CONDITION_STYLES = {
-  New: "bg-emerald-100 text-emerald-800",
-  "Like New": "bg-green-100 text-green-800",
-  Good: "bg-blue-100 text-blue-800",
-  Fair: "bg-amber-100 text-amber-800",
-  Poor: "bg-red-100 text-red-800",
+  New: "bg-emerald-50 text-emerald-900 border-emerald-300",
+  "Like New": "bg-green-50 text-green-900 border-green-300",
+  Good: "bg-lu-ice-soft text-lu-cobalt border-lu-cobalt/30",
+  Fair: "bg-lu-gold-soft text-[#7a5a00] border-lu-gold-dark/50",
+  Poor: "bg-red-50 text-lu-crimson border-red-300",
 };
 
 const priceFormatter = new Intl.NumberFormat("en-CA", {
@@ -40,8 +40,9 @@ function formatDate(isoString) {
 function ConditionBadge({ condition }) {
   return (
     <span
-      className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-        CONDITION_STYLES[condition] || "bg-slate-100 text-slate-700"
+      className={`inline-block px-2 py-0.5 border rounded-[2px] text-[11px] font-semibold uppercase tracking-wide ${
+        CONDITION_STYLES[condition] ||
+        "bg-lu-bg text-lu-muted border-lu-border-strong"
       }`}
     >
       {condition}
@@ -57,8 +58,27 @@ function BookPhoto({ src, alt, className }) {
   if (!src) {
     return (
       <div
-        className={`flex items-center justify-center bg-slate-100 text-slate-400 text-sm ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#f0f3f6] text-lu-muted text-xs font-semibold uppercase tracking-wider border-b border-lu-border ${className}`}
       >
+        <svg
+          className="w-7 h-7 mb-1.5 text-lu-cobalt/35"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          aria-hidden="true"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M4 5.5A2.5 2.5 0 016.5 3H20v17H6.5A2.5 2.5 0 014 17.5v-12z"
+          />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M4 17.5A2.5 2.5 0 016.5 15H20"
+          />
+        </svg>
         No photo
       </div>
     );
@@ -78,29 +98,31 @@ function ListingCard({ listing, onSelect, isFavourited, onToggleFavourite }) {
       <button
         type="button"
         onClick={() => onSelect(listing)}
-        className="flex flex-col w-full h-full text-left bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:shadow-md hover:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+        className="flex flex-col w-full h-full text-left bg-white rounded-[2px] border border-lu-border overflow-hidden hover:border-lu-cobalt hover:shadow-md focus:outline-none focus:ring-2 focus:ring-lu-cobalt transition"
       >
         <BookPhoto
           src={listing.photos?.[0]}
           alt={listing.title}
           className="w-full h-40"
         />
-        <div className="p-4 space-y-2">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-semibold text-slate-900 leading-snug">
-              {listing.title}
-            </h3>
-            <span className="font-bold text-blue-700 whitespace-nowrap">
-              {formatPrice(listing.price)}
-            </span>
+        <div className="p-4 flex-1 flex flex-col justify-between gap-3 w-full">
+          <div className="space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="font-bold text-sm text-lu-cobalt leading-snug">
+                {listing.title}
+              </h3>
+              <span className="font-bold text-sm text-lu-navy whitespace-nowrap bg-lu-ice-soft px-2 py-0.5 rounded-[2px] border border-lu-cobalt/15">
+                {formatPrice(listing.price)}
+              </span>
+            </div>
+            <p className="text-xs font-semibold text-lu-muted">
+              {listing.course_code}
+              {listing.edition ? ` · ${listing.edition}` : ""}
+            </p>
           </div>
-          <p className="text-sm text-slate-600">
-            {listing.course_code}
-            {listing.edition ? ` · ${listing.edition}` : ""}
-          </p>
-          <div className="flex items-center justify-between gap-2">
+          <div className="pt-2.5 border-t border-lu-border flex items-center justify-between gap-2">
             <ConditionBadge condition={listing.condition} />
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-lu-muted truncate">
               {listing.meetup_zone}
             </span>
           </div>
@@ -118,10 +140,10 @@ function ListingCard({ listing, onSelect, isFavourited, onToggleFavourite }) {
             isFavourited ? "Remove from favourites" : "Add to favourites"
           }
           aria-pressed={isFavourited}
-          className={`absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center shadow-sm border transition ${
+          className={`absolute top-2 right-2 w-8 h-8 rounded-[2px] flex items-center justify-center border transition ${
             isFavourited
-              ? "bg-red-50 border-red-200 text-red-600 hover:bg-red-100"
-              : "bg-white/90 border-slate-200 text-slate-500 hover:text-red-500 hover:bg-white"
+              ? "bg-red-50 border-lu-crimson text-lu-crimson hover:bg-red-100"
+              : "bg-white/95 border-lu-border-strong text-lu-muted hover:text-lu-crimson hover:border-lu-crimson"
           }`}
         >
           {isFavourited ? "♥" : "♡"}
@@ -152,48 +174,50 @@ function ListingDetail({
   const [reportModalOpen, setReportModalOpen] = useState(false);
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-4">
+    <div className="max-w-4xl mx-auto">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <button
           type="button"
           onClick={onBack}
-          className="text-sm text-blue-700 hover:underline"
+          className="text-sm font-semibold text-lu-cobalt hover:text-lu-navy hover:underline"
         >
           ← Back to listings
         </button>
 
-        {/* US-11: Report Listing Button  */}
-        {user && user.id !== listing.seller_id && (
-          <button
-            type="button"
-            onClick={() => setReportModalOpen(true)}
-            className="text-xs text-red-600 hover:text-red-800 font-medium flex items-center gap-1"
-          >
-            🚩 Report Listing
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {/* US-11: Report Listing Button */}
+          {user && user.id !== listing.seller_id && (
+            <button
+              type="button"
+              onClick={() => setReportModalOpen(true)}
+              className="px-3 py-1.5 text-xs font-semibold text-lu-crimson bg-white border border-red-300 rounded-[2px] hover:bg-red-50 transition-colors"
+            >
+              Report Listing
+            </button>
+          )}
 
-        {onToggleFavourite && (
-          <button
-            type="button"
-            onClick={() => onToggleFavourite(listing)}
-            aria-label={
-              isFavourited ? "Remove from favourites" : "Add to favourites"
-            }
-            aria-pressed={isFavourited}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium border transition flex items-center gap-1.5 ${
-              isFavourited
-                ? "bg-red-50 border-red-200 text-red-600 hover:bg-red-100"
-                : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
-            }`}
-          >
-            <span>{isFavourited ? "♥" : "♡"}</span>
-            <span>{isFavourited ? "Saved in Favourites" : "Favourite"}</span>
-          </button>
-        )}
+          {onToggleFavourite && (
+            <button
+              type="button"
+              onClick={() => onToggleFavourite(listing)}
+              aria-label={
+                isFavourited ? "Remove from favourites" : "Add to favourites"
+              }
+              aria-pressed={isFavourited}
+              className={`px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition flex items-center gap-1.5 ${
+                isFavourited
+                  ? "bg-red-50 border-lu-crimson text-lu-crimson hover:bg-red-100"
+                  : "bg-white border-lu-border-strong text-lu-ink hover:border-lu-cobalt hover:text-lu-cobalt"
+              }`}
+            >
+              <span>{isFavourited ? "♥" : "♡"}</span>
+              <span>{isFavourited ? "Saved in Favourites" : "Favourite"}</span>
+            </button>
+          )}
+        </div>
       </div>
 
-      <article className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+      <article className="bg-white rounded-[2px] border border-lu-border border-t-4 border-t-lu-cobalt overflow-hidden">
         <BookPhoto
           src={listing.photos?.[activePhoto]}
           alt={listing.title}
@@ -201,16 +225,16 @@ function ListingDetail({
         />
 
         {listing.photos && listing.photos.length > 1 && (
-          <div className="flex gap-2 p-3 border-b border-slate-200 overflow-x-auto">
+          <div className="flex gap-2 p-3 bg-lu-bg border-b border-lu-border overflow-x-auto">
             {listing.photos.map((url, index) => (
               <button
                 key={url}
                 type="button"
                 onClick={() => setActivePhoto(index)}
                 aria-label={`Show photo ${index + 1}`}
-                className={`shrink-0 rounded border-2 ${
+                className={`shrink-0 rounded-[2px] border-2 ${
                   index === activePhoto
-                    ? "border-blue-600"
+                    ? "border-lu-cobalt"
                     : "border-transparent"
                 }`}
               >
@@ -220,94 +244,117 @@ function ListingDetail({
           </div>
         )}
 
-        <div className="p-6 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <h2 className="text-2xl font-bold text-slate-900">
-              {listing.title}
-            </h2>
-            <span className="text-2xl font-bold text-blue-700">
+        <div className="p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-lu-border">
+            <div>
+              <h2 className="text-2xl font-bold text-lu-cobalt">
+                {listing.title}
+              </h2>
+              <span className="lu-gold-rule mt-2" />
+            </div>
+            <span className="text-2xl font-bold text-lu-navy bg-lu-ice-soft px-3.5 py-1.5 border border-lu-cobalt/20 rounded-[2px]">
               {formatPrice(listing.price)}
             </span>
           </div>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-            <div>
-              <dt className="text-slate-500">Course code</dt>
-              <dd className="font-medium text-slate-800">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                Course code
+              </dt>
+              <dd className="font-semibold text-lu-ink mt-0.5">
                 {listing.course_code}
               </dd>
             </div>
-            <div>
-              <dt className="text-slate-500">Condition</dt>
-              <dd>
+            <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                Condition
+              </dt>
+              <dd className="mt-1">
                 <ConditionBadge condition={listing.condition} />
               </dd>
             </div>
             {listing.edition && (
-              <div>
-                <dt className="text-slate-500">Edition</dt>
-                <dd className="font-medium text-slate-800">
+              <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                  Edition
+                </dt>
+                <dd className="font-semibold text-lu-ink mt-0.5">
                   {listing.edition}
                 </dd>
               </div>
             )}
             {listing.isbn && (
-              <div>
-                <dt className="text-slate-500">ISBN</dt>
-                <dd className="font-medium text-slate-800">{listing.isbn}</dd>
+              <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                  ISBN
+                </dt>
+                <dd className="font-semibold text-lu-ink mt-0.5">
+                  {listing.isbn}
+                </dd>
               </div>
             )}
             {listing.category_name && (
-              <div>
-                <dt className="text-slate-500">Category</dt>
-                <dd className="font-medium text-slate-800">
+              <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                  Category
+                </dt>
+                <dd className="font-semibold text-lu-ink mt-0.5">
                   {listing.category_name}
                 </dd>
               </div>
             )}
 
             {listing.department_name && (
-              <div>
-                <dt className="text-slate-500">Department</dt>
-                <dd className="font-medium text-slate-800">
+              <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+                <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                  Department
+                </dt>
+                <dd className="font-semibold text-lu-ink mt-0.5">
                   {listing.department_name}
                 </dd>
               </div>
             )}
-            <div>
-              <dt className="text-slate-500">Meetup zone</dt>
-              <dd className="font-medium text-slate-800">
+            <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                Meetup zone
+              </dt>
+              <dd className="font-semibold text-lu-ink mt-0.5">
                 {listing.meetup_zone}
               </dd>
             </div>
-            <div>
-              <dt className="text-slate-500">Posted</dt>
-              <dd className="font-medium text-slate-800">
+            <div className="p-3 bg-lu-bg border border-lu-border rounded-[2px]">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-lu-muted">
+                Posted
+              </dt>
+              <dd className="font-semibold text-lu-ink mt-0.5">
                 {formatDate(listing.created_at)}
               </dd>
             </div>
           </dl>
 
           {listing.description && (
-            <div>
-              <h3 className="text-sm text-slate-500 mb-1">Description</h3>
-              <p className="text-slate-800 whitespace-pre-line">
+            <div className="pt-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-lu-muted mb-1.5">
+                Description
+              </h3>
+              <p className="text-sm text-lu-ink whitespace-pre-line leading-relaxed">
                 {listing.description}
               </p>
             </div>
           )}
 
           {/* US-10: Seller Rating Summary & Review Action */}
-          <div className="pt-4 border-t border-slate-200 space-y-3">
+          <div className="pt-5 border-t border-lu-border space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-700">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-lu-cobalt">
                 Seller Reputation
               </h3>
               {user && user.id !== listing.seller_id && (
                 <button
                   type="button"
                   onClick={() => setIsRatingModalOpen(true)}
-                  className="text-xs text-blue-600 hover:text-blue-800 font-medium underline"
+                  className="text-xs text-lu-cobalt hover:text-lu-navy font-semibold underline"
                 >
                   Rate this Seller
                 </button>
@@ -320,7 +367,8 @@ function ListingDetail({
               user={user}
             />
           </div>
-          <div className="pt-4 border-t border-slate-200">
+
+          <div className="pt-4 border-t border-lu-border">
             <SellerContact
               listingId={listing.id}
               user={user}
@@ -771,15 +819,20 @@ export default function ListingsView({
     );
   }
 
+  const controlClasses =
+    "w-full px-3 py-2 text-sm bg-white border border-lu-border-strong rounded-[2px] focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt text-lu-ink";
+
   return (
-    <section className="max-w-6xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <section className="max-w-7xl mx-auto">
+      {/* Institutional Page Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-4 border-b border-lu-border">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-bold text-lu-cobalt">
             {favouritesOnly ? "Saved Favourites" : "Current Listings"}
           </h2>
+          <span className="lu-gold-rule mt-2" />
           {!loading && !error && (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-lu-muted mt-2">
               {total} {total === 1 ? "book" : "books"}{" "}
               {favouritesOnly ? "saved" : "for sale"}
             </p>
@@ -789,7 +842,10 @@ export default function ListingsView({
         <div className="flex flex-wrap items-center gap-3">
           {!favouritesOnly && (
             <>
-              <label htmlFor="listing-sort" className="text-sm text-slate-700">
+              <label
+                htmlFor="listing-sort"
+                className="text-xs font-bold uppercase tracking-wider text-lu-muted"
+              >
                 Sort by:
               </label>
 
@@ -798,7 +854,7 @@ export default function ListingsView({
                 value={sorting}
                 onChange={(event) => setSorting(event.target.value)}
                 disabled={loading}
-                className="px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="px-3 py-1.5 text-sm bg-white border border-lu-border-strong rounded-[2px] focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt text-lu-ink"
               >
                 <option value="newest-desc">Newest First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -813,167 +869,174 @@ export default function ListingsView({
             type="button"
             onClick={() => void loadFirstPage()}
             disabled={loading}
-            className="px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-md shadow-sm hover:bg-slate-50 disabled:opacity-50"
+            className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider bg-white text-lu-cobalt border border-lu-cobalt rounded-[2px] hover:bg-lu-cobalt hover:text-white transition-colors disabled:opacity-50"
           >
             Refresh
           </button>
         </div>
       </div>
 
-      {/* US-03 Search Bar */}
-      <div className="mb-3 flex items-center gap-2">
-        <label htmlFor="listing-search" className="sr-only">
-          Search textbooks by title, ISBN, or course code
-        </label>
-        <input
-          id="listing-search"
-          type="search"
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-          placeholder="Search by title, course code (e.g. COMP-3013), or ISBN..."
-          className="w-full px-4 py-2 text-sm bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        {searchInput && (
-          <button
-            type="button"
-            onClick={() => {
-              setSearchInput("");
-              setDebouncedSearch("");
-            }}
-            className="px-3 py-2 text-sm text-slate-600 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
-          >
-            Clear
-          </button>
-        )}
-      </div>
-
-      {/* US-04/US-13: Combined filters using managed categories and departments */}
-      <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <div>
-          <label htmlFor="listing-category" className="sr-only">
-            Filter by category
-          </label>
-          <select
-            id="listing-category"
-            aria-label="Filter by category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            disabled={categoriesLoading || Boolean(categoriesError)}
-            className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">All Categories</option>
-            {categories.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name} ({item.code})
-              </option>
-            ))}
-          </select>
-
-          {categoriesLoading && (
-            <p className="mt-1 text-sm text-slate-500">Loading categories...</p>
-          )}
-
-          {categoriesError && (
-            <p role="alert" className="mt-1 text-sm text-red-700">
-              {categoriesError} Reload the page to retry.
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="listing-department" className="sr-only">
-            Filter by department
-          </label>
-          <select
-            id="listing-department"
-            aria-label="Filter by department"
-            value={department}
-            onChange={(e) => setDepartment(e.target.value)}
-            disabled={departmentsLoading || Boolean(departmentsError)}
-            className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">All Departments</option>
-            {departments.map((dept) => (
-              <option key={dept.id} value={dept.code}>
-                {dept.name} ({dept.code})
-              </option>
-            ))}
-          </select>
-
-          {departmentsLoading && (
-            <p className="mt-1 text-sm text-slate-500">
-              Loading departments...
-            </p>
-          )}
-
-          {departmentsError && (
-            <p role="alert" className="mt-1 text-sm text-red-700">
-              {departmentsError} Reload the page to retry.
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="listing-condition" className="sr-only">
-            Filter by condition
-          </label>
-          <select
-            id="listing-condition"
-            aria-label="Filter by condition"
-            value={condition}
-            onChange={(e) => setCondition(e.target.value)}
-            className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">All Conditions</option>
-            {CONDITION_OPTIONS.map((cond) => (
-              <option key={cond} value={cond}>
-                {cond}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="listing-course-code" className="sr-only">
-            Filter by course code
+      {/* Institutional Search & Filter Panel */}
+      <div className="bg-white border border-lu-border border-t-[3px] border-t-lu-cobalt p-4 sm:p-5 mb-6 space-y-3">
+        {/* US-03 Search Bar */}
+        <div className="flex items-center gap-2">
+          <label htmlFor="listing-search" className="sr-only">
+            Search textbooks by title, ISBN, or course code
           </label>
           <input
-            id="listing-course-code"
-            type="text"
-            aria-label="Filter by course code"
-            value={courseCodeInput}
-            onChange={(e) => setCourseCodeInput(e.target.value)}
-            placeholder="Course code (e.g. COMP 3013)"
-            className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            id="listing-search"
+            type="search"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search by title, course code (e.g. COMP-3013), or ISBN..."
+            className="w-full px-3.5 py-2 text-sm bg-white border border-lu-border-strong rounded-[2px] focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt text-lu-ink"
           />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                setDebouncedSearch("");
+              }}
+              className="px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-lu-muted bg-lu-bg border border-lu-border-strong rounded-[2px] hover:bg-lu-border"
+            >
+              Clear
+            </button>
+          )}
         </div>
 
-        <button
-          type="button"
-          onClick={handleClearFilters}
-          disabled={!hasActiveFilters}
-          className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-md shadow-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          Clear Filters
-        </button>
+        {/* US-04/US-13: Combined filters using managed categories and departments */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label htmlFor="listing-category" className="sr-only">
+              Filter by category
+            </label>
+            <select
+              id="listing-category"
+              aria-label="Filter by category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              disabled={categoriesLoading || Boolean(categoriesError)}
+              className={controlClasses}
+            >
+              <option value="">All Categories</option>
+              {categories.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name} ({item.code})
+                </option>
+              ))}
+            </select>
+
+            {categoriesLoading && (
+              <p className="mt-1 text-xs text-lu-muted">
+                Loading categories...
+              </p>
+            )}
+
+            {categoriesError && (
+              <p role="alert" className="mt-1 text-xs text-lu-crimson">
+                {categoriesError} Reload the page to retry.
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="listing-department" className="sr-only">
+              Filter by department
+            </label>
+            <select
+              id="listing-department"
+              aria-label="Filter by department"
+              value={department}
+              onChange={(e) => setDepartment(e.target.value)}
+              disabled={departmentsLoading || Boolean(departmentsError)}
+              className={controlClasses}
+            >
+              <option value="">All Departments</option>
+              {departments.map((dept) => (
+                <option key={dept.id} value={dept.code}>
+                  {dept.name} ({dept.code})
+                </option>
+              ))}
+            </select>
+
+            {departmentsLoading && (
+              <p className="mt-1 text-xs text-lu-muted">
+                Loading departments...
+              </p>
+            )}
+
+            {departmentsError && (
+              <p role="alert" className="mt-1 text-xs text-lu-crimson">
+                {departmentsError} Reload the page to retry.
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="listing-condition" className="sr-only">
+              Filter by condition
+            </label>
+            <select
+              id="listing-condition"
+              aria-label="Filter by condition"
+              value={condition}
+              onChange={(e) => setCondition(e.target.value)}
+              className={controlClasses}
+            >
+              <option value="">All Conditions</option>
+              {CONDITION_OPTIONS.map((cond) => (
+                <option key={cond} value={cond}>
+                  {cond}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="listing-course-code" className="sr-only">
+              Filter by course code
+            </label>
+            <input
+              id="listing-course-code"
+              type="text"
+              aria-label="Filter by course code"
+              value={courseCodeInput}
+              onChange={(e) => setCourseCodeInput(e.target.value)}
+              placeholder="Course code (e.g. COMP 3013)"
+              className={controlClasses}
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            disabled={!hasActiveFilters}
+            className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-lu-ink bg-lu-bg border border-lu-border-strong rounded-[2px] hover:bg-lu-border transition-colors disabled:opacity-50"
+          >
+            Clear Filters
+          </button>
+        </div>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="mb-4 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded"
+          className="mb-4 p-3 bg-red-50 border-l-4 border-lu-crimson text-lu-crimson text-sm"
         >
           {error}
         </div>
       )}
 
       {loading && (
-        <p className="text-center text-slate-500 py-12">Loading listings...</p>
+        <p className="text-center text-sm text-lu-muted py-12">
+          Loading listings...
+        </p>
       )}
 
       {!loading && !error && listings.length === 0 && (
-        <div className="text-center py-12 bg-white rounded-lg border border-dashed border-slate-300">
-          <p className="text-slate-600 mb-4">
+        <div className="text-center py-12 bg-white border border-lu-border-strong">
+          <p className="text-sm text-lu-muted mb-4">
             {hasActiveFilters
               ? "No listings match your current search or filters."
               : favouritesOnly
@@ -984,7 +1047,7 @@ export default function ListingsView({
             <button
               type="button"
               onClick={handleClearFilters}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm"
+              className="bg-lu-cobalt hover:bg-lu-navy text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 border border-lu-navy rounded-[2px] transition-colors"
             >
               Clear Filters
             </button>
@@ -993,7 +1056,7 @@ export default function ListingsView({
             <button
               type="button"
               onClick={onCreateListing}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm"
+              className="bg-lu-gold hover:bg-lu-gold-dark text-[#111111] text-sm font-semibold px-5 py-2.5 border border-lu-gold-dark rounded-[4px] transition-colors"
             >
               Be the first to list one
             </button>
@@ -1003,7 +1066,7 @@ export default function ListingsView({
 
       {!loading && listings.length > 0 && (
         <>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {listings.map((listing) => (
               <ListingCard
                 key={listing.id}
@@ -1016,12 +1079,12 @@ export default function ListingsView({
           </ul>
 
           {!favouritesOnly && listings.length < total && (
-            <div className="flex justify-center mt-6">
+            <div className="flex justify-center mt-8">
               <button
                 type="button"
                 onClick={handleLoadMore}
                 disabled={loadingMore}
-                className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded-md disabled:opacity-50"
+                className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider bg-lu-cobalt hover:bg-lu-navy text-white border border-lu-navy rounded-[2px] transition-colors disabled:opacity-50"
               >
                 {loadingMore ? "Loading..." : "Load more"}
               </button>

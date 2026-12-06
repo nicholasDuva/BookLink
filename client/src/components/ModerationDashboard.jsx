@@ -91,7 +91,7 @@ export default function ModerationDashboard({ user }) {
 
   if (!user || (user.role !== "admin" && user.role !== "moderator")) {
     return (
-      <div className="max-w-4xl mx-auto my-8 p-6 bg-red-50 text-red-700 rounded-xl border border-red-200">
+      <div className="max-w-4xl mx-auto p-6 bg-red-50 text-lu-crimson border-l-4 border-lu-crimson">
         <h2 className="text-xl font-bold">Access Denied</h2>
         <p className="text-sm mt-1">
           You do not have administrative permissions to view the moderation
@@ -102,101 +102,104 @@ export default function ModerationDashboard({ user }) {
   }
 
   return (
-    <div className="max-w-6xl mx-auto my-8 p-6 bg-white rounded-2xl shadow-sm border border-slate-200">
-      <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
+    <div className="max-w-7xl mx-auto bg-white border border-lu-border border-t-4 border-t-lu-cobalt p-6 sm:p-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-4 border-b border-lu-border">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-bold text-lu-cobalt">
             Moderation Console
           </h2>
-          <p className="text-sm text-slate-500">
+          <span className="lu-gold-rule mt-2" />
+          <p className="text-sm text-lu-muted mt-2">
             Review reported listings and take administrative action.
           </p>
         </div>
         <button
+          type="button"
           onClick={fetchReports}
-          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition"
+          className="px-3.5 py-2 bg-white text-lu-cobalt border border-lu-cobalt hover:bg-lu-cobalt hover:text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors"
         >
           Refresh Queue
         </button>
       </div>
 
       {actionMessage && (
-        <div className="mb-4 p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-sm">
+        <div className="mb-4 p-3 bg-emerald-50 text-emerald-900 border-l-4 border-lu-laurel text-sm">
           {actionMessage}
         </div>
       )}
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-sm">
+        <div className="mb-4 p-3 bg-red-50 text-lu-crimson border-l-4 border-lu-crimson text-sm">
           {error}
         </div>
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500 py-8 text-center">
+        <p className="text-sm text-lu-muted py-8 text-center">
           Loading reports queue...
         </p>
       ) : reports.length === 0 ? (
-        <p className="text-sm text-slate-500 py-8 text-center">
+        <p className="text-sm text-lu-muted py-8 text-center bg-lu-bg border border-lu-border">
           No active policy reports in queue.
         </p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border border-lu-border">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                <th className="p-3 font-semibold">Report ID</th>
-                <th className="p-3 font-semibold">Reason</th>
-                <th className="p-3 font-semibold">Listing / User</th>
-                <th className="p-3 font-semibold">Status</th>
-                <th className="p-3 font-semibold text-right">Actions</th>
+              <tr className="bg-[#f2f4f7] border-b border-lu-border-strong text-lu-navy text-xs uppercase tracking-wider">
+                <th className="p-3.5 font-bold">Report ID</th>
+                <th className="p-3.5 font-bold">Reason</th>
+                <th className="p-3.5 font-bold">Listing / User</th>
+                <th className="p-3.5 font-bold">Status</th>
+                <th className="p-3.5 font-bold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-lu-border">
               {reports.map((report) => (
-                <tr key={report.report_id} className="hover:bg-slate-50/50">
-                  <td className="p-3 text-slate-500 font-mono text-xs">
+                <tr key={report.report_id} className="hover:bg-lu-bg/70">
+                  <td className="p-3.5 text-lu-muted font-mono text-xs">
                     {report.report_id}
                   </td>
-                  <td className="p-3">
-                    <span className="font-medium text-slate-800">
+                  <td className="p-3.5">
+                    <span className="font-semibold text-lu-ink">
                       {report.reason_category}
                     </span>
                     {report.description && (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-lu-muted mt-0.5">
                         {report.description}
                       </p>
                     )}
                   </td>
-                  <td className="p-3">
+                  <td className="p-3.5">
                     {report.listing_title && (
-                      <p className="font-medium text-slate-800">
+                      <p className="font-semibold text-lu-ink">
                         Title: {report.listing_title}
                       </p>
                     )}
                     {report.reported_user_email && (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-lu-muted">
                         User: {report.reported_user_email}
                       </p>
                     )}
                   </td>
-                  <td className="p-3">
+                  <td className="p-3.5">
                     <span
-                      className={`inline-block px-2 py-0.5 text-xs font-medium rounded-full ${
+                      className={`inline-block px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide border rounded-[2px] ${
                         report.report_status === "action_taken"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-emerald-50 text-emerald-900 border-emerald-300"
+                          : "bg-lu-gold-soft text-[#7a5a00] border-lu-gold-dark/50"
                       }`}
                     >
                       {report.report_status}
                     </span>
                   </td>
-                  <td className="p-3 text-right space-x-2">
+                  <td className="p-3.5 text-right space-x-2 whitespace-nowrap">
                     {report.listing_id &&
                       report.listing_status !== "removed" && (
                         <button
+                          type="button"
                           onClick={() => handleRemoveListing(report.listing_id)}
-                          className="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-md shadow-sm transition"
+                          className="px-3 py-1.5 bg-lu-gold hover:bg-lu-gold-dark text-[#111111] border border-lu-gold-dark text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors"
                         >
                           Remove Listing
                         </button>
@@ -204,10 +207,11 @@ export default function ModerationDashboard({ user }) {
                     {report.reported_user_id &&
                       report.user_status !== "suspended" && (
                         <button
+                          type="button"
                           onClick={() =>
                             handleSuspendUser(report.reported_user_id)
                           }
-                          className="px-3 py-1 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-md shadow-sm transition"
+                          className="px-3 py-1.5 bg-lu-crimson hover:bg-lu-crimson-dark text-white border border-lu-crimson-dark text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors"
                         >
                           Suspend Account
                         </button>

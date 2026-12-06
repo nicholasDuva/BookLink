@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+@theme {
+  /* Lakehead University Official Brand Palette */
+  --color-lu-cobalt: #00427a;
+  --color-lu-cobalt-dark: #003563;
+  --color-lu-navy: #063156;
+  --color-lu-gold: #ffc30f;
+  --color-lu-gold-dark: #e3ae10;
+  --color-lu-gold-soft: #fff8db;
+  --color-lu-crimson: #c61d23;
+  --color-lu-crimson-dark: #a4161b;
+  --color-lu-laurel: #3b7a28;
+  --color-lu-amethyst: #652d89;
+  --color-lu-ice: #cee8f5;
+  --color-lu-ice-soft: #f0f6fa;
+  --color-lu-ink: #242424;
+  --color-lu-muted: #595d62;
+  --color-lu-bg: #f8f8f8;
+  --color-lu-surface: #ffffff;
+  --color-lu-border: #eaeaea;
+  --color-lu-border-strong: #cfd2d2;
+
+  /* Typography */
+  --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, Times, "Times New Roman", serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-lu-ink);
+    background-color: var(--color-lu-bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Signature Lakehead short gold horizontal rule */
+.lu-gold-rule {
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  background-color: #ffc30f;
+  border: 0;
+}
+
+.lu-gold-rule-lg {
+  display: block;
+  width: 5.5rem;
+  height: 4px;
+  background-color: #ffc30f;
+  border: 0;
+}

@@ -56,72 +56,71 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <div className="flex justify-center items-center py-12 px-4">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg border border-slate-200 p-8">
-        <h2 className="text-2xl font-bold text-slate-800 text-center mb-2">
-          Login to BookLink
-        </h2>
+    <div className="w-full">
+      <h2 className="text-xl font-bold text-lu-cobalt mb-1">
+        Login to BookLink
+      </h2>
+      <span className="lu-gold-rule mb-3" />
 
-        <p className="text-sm text-slate-500 text-center mb-6">
-          Sign in using your Lakehead University student account
-        </p>
+      <p className="text-sm text-lu-muted mb-5">
+        Sign in using your Lakehead University student account
+      </p>
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded">
-            {error}
-          </div>
-        )}
+      {error && (
+        <div className="mb-4 p-3 bg-red-50 border-l-4 border-lu-crimson text-lu-crimson text-sm">
+          {error}
+        </div>
+      )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="block text-sm font-medium text-slate-700 mb-1"
-            >
-              Lakehead Email
-            </label>
-
-            <input
-              id="login-email"
-              type="email"
-              required
-              autoComplete="username"
-              placeholder="username@lakeheadu.ca"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="login-password"
-              className="block text-sm font-medium text-slate-700 mb-1"
-            >
-              Password
-            </label>
-
-            <input
-              id="login-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition duration-150 ease-in-out disabled:opacity-50"
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label
+            htmlFor="login-email"
+            className="block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5"
           >
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
-      </div>
+            Lakehead Email
+          </label>
+
+          <input
+            id="login-email"
+            type="email"
+            required
+            autoComplete="username"
+            placeholder="username@lakeheadu.ca"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-3 py-2 bg-white border border-lu-border-strong rounded-[2px] focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt text-sm text-lu-ink"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="login-password"
+            className="block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5"
+          >
+            Password
+          </label>
+
+          <input
+            id="login-password"
+            type="password"
+            required
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-3 py-2 bg-white border border-lu-border-strong rounded-[2px] focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt text-sm text-lu-ink"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full mt-2 bg-lu-cobalt hover:bg-lu-navy text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 border border-lu-navy rounded-[2px] transition-colors disabled:opacity-50"
+        >
+          {loading ? "Logging in..." : "Login"}
+        </button>
+      </form>
     </div>
   );
 }

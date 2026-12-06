@@ -53,7 +53,7 @@ export default function AdminAnalyticsDashboard() {
 
   if (loading) {
     return (
-      <div className="p-8 text-center text-slate-500 font-medium">
+      <div className="p-8 text-center text-sm text-lu-muted font-medium">
         Loading analytics dashboard...
       </div>
     );
@@ -61,7 +61,7 @@ export default function AdminAnalyticsDashboard() {
 
   if (error) {
     return (
-      <div className="p-6 bg-red-50 text-red-700 rounded-lg border border-red-200">
+      <div className="p-4 bg-red-50 text-lu-crimson border-l-4 border-lu-crimson text-sm">
         {error}
       </div>
     );
@@ -70,28 +70,30 @@ export default function AdminAnalyticsDashboard() {
   const { totals, timeSeries } = data;
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
+    <div className="max-w-7xl mx-auto space-y-6">
       {/* Header & Range Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4 border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-lu-border pb-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-bold text-lu-cobalt">
             Platform Analytics
           </h2>
-          <p className="text-sm text-slate-500">
+          <span className="lu-gold-rule mt-2" />
+          <p className="text-sm text-lu-muted mt-2">
             Track user growth, active inventory, and completed sales.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="inline-flex rounded-lg border border-slate-200 p-1 bg-slate-50">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex border border-lu-border-strong bg-white rounded-[2px]">
             {["weekly", "monthly", "semester"].map((r) => (
               <button
                 key={r}
+                type="button"
                 onClick={() => setRange(r)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md capitalize transition-colors ${
+                className={`px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                   range === r
-                    ? "bg-white text-blue-700 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-lu-cobalt text-white"
+                    : "text-lu-ink hover:bg-lu-bg"
                 }`}
               >
                 {r}
@@ -100,65 +102,82 @@ export default function AdminAnalyticsDashboard() {
           </div>
 
           <button
+            type="button"
             onClick={handleExportCSV}
-            className="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#111111] bg-lu-gold hover:bg-lu-gold-dark border border-lu-gold-dark rounded-[2px] transition-colors inline-flex items-center gap-1.5"
           >
-            📥 Export CSV
+            <svg
+              className="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"
+              />
+            </svg>
+            Export CSV
           </button>
         </div>
       </div>
 
-      {/* Summary Metric Cards */}
+      {/* Summary Metric Cards (Lakehead color-coded top border cards) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+        <div className="bg-white p-5 border border-lu-border border-t-4 border-t-lu-cobalt">
+          <span className="text-xs font-bold text-lu-muted uppercase tracking-wider">
             Total Registered Users
           </span>
-          <div className="text-3xl font-extrabold text-slate-900 mt-2">
+          <div className="text-3xl font-bold text-lu-navy mt-2">
             {totals?.total_registered_users || 0}
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+        <div className="bg-white p-5 border border-lu-border border-t-4 border-t-lu-gold">
+          <span className="text-xs font-bold text-lu-muted uppercase tracking-wider">
             Active Listings
           </span>
-          <div className="text-3xl font-extrabold text-blue-700 mt-2">
+          <div className="text-3xl font-bold text-lu-cobalt mt-2">
             {totals?.total_active_listings || 0}
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+        <div className="bg-white p-5 border border-lu-border border-t-4 border-t-lu-laurel">
+          <span className="text-xs font-bold text-lu-muted uppercase tracking-wider">
             Items Sold
           </span>
-          <div className="text-3xl font-extrabold text-emerald-600 mt-2">
+          <div className="text-3xl font-bold text-lu-laurel mt-2">
             {totals?.total_items_sold || 0}
           </div>
         </div>
       </div>
 
-      {/* Trend Table / Graph Representation */}
-      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <h3 className="text-lg font-bold text-slate-800">
-          Aggregated Time Series Metrics
-        </h3>
+      {/* Trend Table */}
+      <div className="bg-white border border-lu-border">
+        <div className="bg-lu-navy text-white px-5 py-3.5">
+          <h3 className="text-base font-semibold">
+            Aggregated Time Series Metrics
+          </h3>
+        </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm text-slate-700">
+          <table className="w-full text-left border-collapse text-sm text-lu-ink">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="py-3 px-4 font-semibold">Period</th>
-                <th className="py-3 px-4 font-semibold">New Registrations</th>
-                <th className="py-3 px-4 font-semibold">Active Listings</th>
-                <th className="py-3 px-4 font-semibold">Completed Sales</th>
+              <tr className="border-b border-lu-border-strong bg-[#f2f4f7] text-lu-navy text-xs uppercase tracking-wider">
+                <th className="py-3 px-4 font-bold">Period</th>
+                <th className="py-3 px-4 font-bold">New Registrations</th>
+                <th className="py-3 px-4 font-bold">Active Listings</th>
+                <th className="py-3 px-4 font-bold">Completed Sales</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-lu-border">
               {timeSeries && timeSeries.length > 0 ? (
                 timeSeries.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/50">
-                    <td className="py-3 px-4 font-medium text-slate-900">
+                  <tr key={idx} className="hover:bg-lu-bg/70">
+                    <td className="py-3 px-4 font-semibold text-lu-ink">
                       {new Date(row.period).toLocaleDateString(undefined, {
                         year: "numeric",
                         month: "short",
@@ -167,14 +186,17 @@ export default function AdminAnalyticsDashboard() {
                     </td>
                     <td className="py-3 px-4">{row.new_users}</td>
                     <td className="py-3 px-4">{row.active_listings}</td>
-                    <td className="py-3 px-4 text-emerald-600 font-semibold">
+                    <td className="py-3 px-4 text-lu-laurel font-bold">
                       {row.items_sold}
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="4" className="py-6 text-center text-slate-400">
+                  <td
+                    colSpan="4"
+                    className="py-6 text-center text-sm text-lu-muted"
+                  >
                     No metric data available for this range.
                   </td>
                 </tr>

@@ -154,29 +154,36 @@ const CreateListingForm = ({ sellerId, onSuccess }) => {
   };
 
   const inputClasses =
-    "w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm text-slate-800";
-  const labelClasses = "block text-sm font-medium text-slate-700 mb-1";
+    "w-full px-3 py-2 bg-white border border-lu-border-strong rounded-[2px] focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt text-sm text-lu-ink";
+  const labelClasses =
+    "block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="text-xl font-bold text-slate-900 border-b pb-2 mb-4">
-        Create Textbook Listing
-      </h2>
+      <div className="pb-4 mb-2 border-b border-lu-border">
+        <h2 className="text-2xl font-bold text-lu-cobalt">
+          Create Textbook Listing
+        </h2>
+        <span className="lu-gold-rule mt-2" />
+        <p className="text-xs text-lu-muted mt-2">
+          Fields marked with an asterisk (*) are required.
+        </p>
+      </div>
 
       {errorMessage && (
-        <div className="bg-red-50 border-l-4 border-red-500 p-3 text-red-700 text-sm rounded">
+        <div className="bg-red-50 border-l-4 border-lu-crimson p-3 text-lu-crimson text-sm">
           {errorMessage}
         </div>
       )}
 
       {taxonomyLoading && (
-        <p className="text-sm text-slate-500">
+        <p className="text-xs text-lu-muted">
           Loading categories and departments...
         </p>
       )}
 
       {taxonomyError && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-lu-crimson">
           {taxonomyError} Close and reopen this form to retry.
         </p>
       )}
@@ -371,7 +378,7 @@ const CreateListingForm = ({ sellerId, onSuccess }) => {
           name="photo"
           type="file"
           accept="image/*"
-          className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+          className="block w-full text-sm text-lu-muted file:mr-4 file:py-2 file:px-4 file:rounded-[2px] file:border file:border-lu-cobalt/30 file:text-xs file:font-bold file:uppercase file:tracking-wider file:bg-lu-ice-soft file:text-lu-cobalt hover:file:bg-lu-ice cursor-pointer"
           onChange={handleFileChange}
         />
       </div>
@@ -379,7 +386,7 @@ const CreateListingForm = ({ sellerId, onSuccess }) => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full mt-4 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 transition-colors"
+        className="w-full mt-4 py-2.5 px-4 bg-lu-cobalt hover:bg-lu-navy text-white text-xs font-bold uppercase tracking-wider border border-lu-navy rounded-[2px] focus:outline-none focus:ring-2 focus:ring-lu-cobalt disabled:opacity-50 transition-colors"
       >
         {isSubmitting ? "Creating..." : "Create Listing"}
       </button>

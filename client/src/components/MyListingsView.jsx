@@ -5,9 +5,9 @@ import { formatPrice } from "./ListingsView";
 // US-07: Seller listing management
 
 const STATUS_STYLES = {
-  active: "bg-green-100 text-green-800",
-  sold: "bg-blue-100 text-blue-800",
-  removed: "bg-slate-200 text-slate-700",
+  active: "bg-emerald-50 text-emerald-900 border-emerald-300",
+  sold: "bg-lu-ice-soft text-lu-cobalt border-lu-cobalt/30",
+  removed: "bg-lu-bg text-lu-muted border-lu-border-strong",
 };
 
 const STATUS_LABELS = {
@@ -22,19 +22,19 @@ const STATUS_ACTIONS = [
     status: "active",
     label: "Mark active",
     className:
-      "bg-white border-green-300 text-green-700 hover:bg-green-50 focus:ring-green-500",
+      "bg-white border-emerald-600 text-emerald-800 hover:bg-emerald-50 focus:ring-emerald-600",
   },
   {
     status: "sold",
     label: "Mark sold",
     className:
-      "bg-white border-blue-300 text-blue-700 hover:bg-blue-50 focus:ring-blue-500",
+      "bg-white border-lu-cobalt text-lu-cobalt hover:bg-lu-ice-soft focus:ring-lu-cobalt",
   },
   {
     status: "removed",
     label: "Remove",
     className:
-      "bg-white border-red-300 text-red-700 hover:bg-red-50 focus:ring-red-500",
+      "bg-white border-lu-crimson text-lu-crimson hover:bg-red-50 focus:ring-lu-crimson",
   },
 ];
 
@@ -48,8 +48,9 @@ const FILTERS = [
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-        STATUS_STYLES[status] || "bg-slate-100 text-slate-700"
+      className={`inline-block px-2 py-0.5 border rounded-[2px] text-[11px] font-semibold uppercase tracking-wide ${
+        STATUS_STYLES[status] ||
+        "bg-lu-bg text-lu-muted border-lu-border-strong"
       }`}
     >
       {STATUS_LABELS[status] || status}
@@ -65,36 +66,36 @@ function MyListingRow({ listing, updating, onChangeStatus }) {
   const photo = listing.photos?.[0];
 
   return (
-    <li className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white rounded-lg shadow-sm border border-slate-200 p-4">
+    <li className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white rounded-[2px] border border-lu-border p-4">
       {photo ? (
         <img
           src={photo}
           alt={listing.title}
-          className="w-full sm:w-20 h-32 sm:h-20 object-cover rounded"
+          className="w-full sm:w-20 h-32 sm:h-20 object-cover rounded-[2px] border border-lu-border"
         />
       ) : (
-        <div className="w-full sm:w-20 h-32 sm:h-20 flex items-center justify-center bg-slate-100 text-slate-400 text-xs rounded">
+        <div className="w-full sm:w-20 h-32 sm:h-20 flex items-center justify-center bg-[#f0f3f6] text-lu-muted text-[11px] font-semibold uppercase tracking-wider rounded-[2px] border border-lu-border">
           No photo
         </div>
       )}
 
       <div className="flex-1 min-w-0 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-semibold text-slate-900 leading-snug">
+          <h3 className="font-bold text-lu-cobalt leading-snug">
             {listing.title}
           </h3>
           <StatusBadge status={listing.status} />
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-lu-muted">
           {listing.course_code}
           {listing.edition ? ` · ${listing.edition}` : ""}
           {" · "}
-          <span className="font-semibold text-blue-700">
+          <span className="font-bold text-lu-navy">
             {formatPrice(listing.price)}
           </span>
         </p>
         {listing.removed_by_moderator && (
-          <p className="text-xs text-red-700">
+          <p className="text-xs text-lu-crimson font-medium">
             Removed by a moderator. This listing can&apos;t be changed.
           </p>
         )}
@@ -114,7 +115,7 @@ function MyListingRow({ listing, updating, onChangeStatus }) {
               type="button"
               onClick={() => onChangeStatus(listing, action.status)}
               disabled={updating}
-              className={`px-3 py-1.5 text-sm font-medium border rounded-md shadow-sm focus:outline-none focus:ring-2 disabled:opacity-50 transition ${action.className}`}
+              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border rounded-[2px] focus:outline-none focus:ring-1 disabled:opacity-50 transition-colors ${action.className}`}
             >
               {action.label}
             </button>
@@ -211,12 +212,15 @@ export default function MyListingsView({ onCreateListing }) {
       : listings.filter((item) => item.status === filter);
 
   return (
-    <section className="max-w-4xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <section className="max-w-5xl mx-auto">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-4 border-b border-lu-border">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">My Listings</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-lu-cobalt">
+            My Listings
+          </h2>
+          <span className="lu-gold-rule mt-2" />
           {!loading && !error && (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-lu-muted mt-2">
               {counts.active || 0} active · {counts.sold || 0} sold ·{" "}
               {counts.removed || 0} removed
             </p>
@@ -228,7 +232,7 @@ export default function MyListingsView({ onCreateListing }) {
             <button
               type="button"
               onClick={onCreateListing}
-              className="px-3 py-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow-sm"
+              className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-lu-cobalt hover:bg-lu-navy text-white border border-lu-navy rounded-[2px] transition-colors"
             >
               + Sell Book
             </button>
@@ -237,7 +241,7 @@ export default function MyListingsView({ onCreateListing }) {
             type="button"
             onClick={() => void loadListings()}
             disabled={loading}
-            className="px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-md shadow-sm hover:bg-slate-50 disabled:opacity-50"
+            className="px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-lu-cobalt border border-lu-cobalt rounded-[2px] hover:bg-lu-cobalt hover:text-white transition-colors disabled:opacity-50"
           >
             Refresh
           </button>
@@ -246,7 +250,7 @@ export default function MyListingsView({ onCreateListing }) {
 
       {listings.length > 0 && (
         <div
-          className="mb-4 flex flex-wrap gap-2"
+          className="mb-5 flex flex-wrap gap-2 border-b border-lu-border pb-3"
           role="tablist"
           aria-label="Filter by status"
         >
@@ -257,10 +261,10 @@ export default function MyListingsView({ onCreateListing }) {
               role="tab"
               aria-selected={filter === option.value}
               onClick={() => setFilter(option.value)}
-              className={`px-3 py-1.5 text-sm rounded-md border transition ${
+              className={`px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-[2px] border transition-colors ${
                 filter === option.value
-                  ? "bg-slate-900 border-slate-900 text-white"
-                  : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
+                  ? "bg-lu-cobalt border-lu-navy text-white"
+                  : "bg-white border-lu-border-strong text-lu-ink hover:border-lu-cobalt hover:text-lu-cobalt"
               }`}
             >
               {option.label} ({counts[option.value] || 0})
@@ -272,28 +276,28 @@ export default function MyListingsView({ onCreateListing }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded"
+          className="mb-4 p-3 bg-red-50 border-l-4 border-lu-crimson text-lu-crimson text-sm"
         >
           {error}
         </div>
       )}
 
       {loading && (
-        <p className="text-center text-slate-500 py-12">
+        <p className="text-center text-sm text-lu-muted py-12">
           Loading your listings...
         </p>
       )}
 
       {!loading && !error && listings.length === 0 && (
-        <div className="text-center py-12 bg-white rounded-lg border border-dashed border-slate-300">
-          <p className="text-slate-600 mb-4">
+        <div className="text-center py-12 bg-white border border-lu-border-strong">
+          <p className="text-sm text-lu-muted mb-4">
             You haven&apos;t listed any textbooks yet.
           </p>
           {onCreateListing && (
             <button
               type="button"
               onClick={onCreateListing}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm"
+              className="bg-lu-gold hover:bg-lu-gold-dark text-[#111111] px-5 py-2.5 border border-lu-gold-dark rounded-[4px] text-sm font-semibold transition-colors"
             >
               List your first book
             </button>
@@ -302,7 +306,7 @@ export default function MyListingsView({ onCreateListing }) {
       )}
 
       {!loading && listings.length > 0 && visible.length === 0 && (
-        <p className="text-center text-slate-500 py-12 bg-white rounded-lg border border-dashed border-slate-300">
+        <p className="text-center text-sm text-lu-muted py-12 bg-white border border-lu-border-strong">
           No {STATUS_LABELS[filter]?.toLowerCase()} listings.
         </p>
       )}

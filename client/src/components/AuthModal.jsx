@@ -11,34 +11,48 @@ export default function AuthModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
-        {/* Close Modal Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold p-1 rounded-full"
-        >
-          ✕
-        </button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+      <div className="relative w-full max-w-md bg-white border border-lu-border-strong border-t-4 border-t-lu-cobalt rounded-[4px] shadow-xl overflow-hidden">
+        {/* Institutional Modal Top Bar */}
+        <div className="bg-lu-navy text-white px-6 py-3.5 flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-lu-gold">
+              Lakehead University &bull; BookLink
+            </p>
+            <p className="text-sm font-semibold text-white">
+              Student Account Portal
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="text-white/80 hover:text-white text-lg font-bold px-2 py-0.5 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
 
         {/* Tab Switcher inside Modal */}
-        <div className="flex border-b border-slate-200 mb-6">
+        <div className="flex border-b border-lu-border bg-lu-bg">
           <button
+            type="button"
             onClick={() => setMode("login")}
-            className={`flex-1 pb-3 text-center text-sm font-semibold border-b-2 transition-colors ${
+            className={`flex-1 py-3 text-center text-xs font-bold uppercase tracking-wider border-b-[3px] transition-colors ${
               mode === "login"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-400 hover:text-slate-600"
+                ? "bg-white border-lu-cobalt text-lu-cobalt"
+                : "border-transparent text-lu-muted hover:text-lu-ink"
             }`}
           >
             Login
           </button>
           <button
+            type="button"
             onClick={() => setMode("register")}
-            className={`flex-1 pb-3 text-center text-sm font-semibold border-b-2 transition-colors ${
+            className={`flex-1 py-3 text-center text-xs font-bold uppercase tracking-wider border-b-[3px] transition-colors ${
               mode === "register"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-400 hover:text-slate-600"
+                ? "bg-white border-lu-cobalt text-lu-cobalt"
+                : "border-transparent text-lu-muted hover:text-lu-ink"
             }`}
           >
             Create Account
@@ -46,7 +60,7 @@ export default function AuthModal({
         </div>
 
         {/* Render Register or Login view */}
-        {children}
+        <div className="p-6 sm:p-7">{children}</div>
       </div>
     </div>
   );

@@ -53,87 +53,90 @@ export default function RatingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-      <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-xl border border-slate-100">
-        <h3 className="text-xl font-bold text-slate-800 mb-1">
-          Rate Student Seller
-        </h3>
-        <p className="text-sm text-slate-500 mb-4">
-          Share your exchange experience with{" "}
-          <span className="font-medium text-slate-700">
-            {sellerEmail || "this seller"}
-          </span>
-          .
-        </p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+      <div className="bg-white w-full max-w-md rounded-[4px] border border-lu-border-strong border-t-4 border-t-lu-cobalt shadow-xl overflow-hidden">
+        <div className="p-6">
+          <h3 className="text-xl font-bold text-lu-cobalt mb-1">
+            Rate Student Seller
+          </h3>
+          <span className="lu-gold-rule mb-3" />
+          <p className="text-sm text-lu-muted mb-4">
+            Share your exchange experience with{" "}
+            <span className="font-semibold text-lu-ink">
+              {sellerEmail || "this seller"}
+            </span>
+            .
+          </p>
 
-        {error && (
-          <div className="mb-4 p-3 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
-              Star Rating
-            </label>
-            <div className="flex items-center gap-1">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setRating(star)}
-                  onMouseEnter={() => setHoverRating(star)}
-                  onMouseLeave={() => setHoverRating(0)}
-                  className="text-2xl focus:outline-none transition-transform hover:scale-110"
-                >
-                  <span
-                    className={
-                      (hoverRating || rating) >= star
-                        ? "text-amber-400"
-                        : "text-slate-200"
-                    }
-                  >
-                    ★
-                  </span>
-                </button>
-              ))}
-              <span className="ml-2 text-sm font-semibold text-slate-600">
-                {hoverRating || rating} / 5
-              </span>
+          {error && (
+            <div className="mb-4 p-3 text-sm text-lu-crimson bg-red-50 border-l-4 border-lu-crimson">
+              {error}
             </div>
-          </div>
+          )}
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">
-              Written Review (Optional)
-            </label>
-            <textarea
-              rows="3"
-              value={reviewText}
-              onChange={(e) => setReviewText(e.target.value)}
-              placeholder="Was the seller prompt, polite, and listing accurate?"
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-lu-ink uppercase tracking-wider mb-2">
+                Star Rating
+              </label>
+              <div className="flex items-center gap-1">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    onMouseEnter={() => setHoverRating(star)}
+                    onMouseLeave={() => setHoverRating(0)}
+                    className="text-2xl focus:outline-none transition-transform hover:scale-110"
+                  >
+                    <span
+                      className={
+                        (hoverRating || rating) >= star
+                          ? "text-lu-gold-dark"
+                          : "text-lu-border-strong"
+                      }
+                    >
+                      ★
+                    </span>
+                  </button>
+                ))}
+                <span className="ml-2 text-sm font-bold text-lu-ink">
+                  {hoverRating || rating} / 5
+                </span>
+              </div>
+            </div>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-xl transition-colors"
-            >
-              {isSubmitting ? "Submitting..." : "Submit Review"}
-            </button>
-          </div>
-        </form>
+            <div>
+              <label className="block text-xs font-bold text-lu-ink uppercase tracking-wider mb-1.5">
+                Written Review (Optional)
+              </label>
+              <textarea
+                rows="3"
+                value={reviewText}
+                onChange={(e) => setReviewText(e.target.value)}
+                placeholder="Was the seller prompt, polite, and listing accurate?"
+                className="w-full px-3 py-2 text-sm bg-white border border-lu-border-strong rounded-[2px] focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt focus:outline-none text-lu-ink"
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2 border-t border-lu-border">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-lu-ink bg-white border border-lu-border-strong hover:bg-lu-bg rounded-[2px] transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-lu-cobalt hover:bg-lu-navy border border-lu-navy disabled:opacity-50 rounded-[2px] transition-colors"
+              >
+                {isSubmitting ? "Submitting..." : "Submit Review"}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

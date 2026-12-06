@@ -144,32 +144,44 @@ export default function AdminTaxonomyDashboard({ currentUser }) {
   };
 
   if (loading)
-    return <div className="p-6 text-slate-600">Loading admin dashboard...</div>;
+    return (
+      <div className="p-6 text-sm text-lu-muted text-center">
+        Loading admin dashboard...
+      </div>
+    );
+
+  const inputClasses =
+    "px-3 py-2 bg-white border border-lu-border-strong rounded-[2px] text-sm text-lu-ink focus:outline-none focus:ring-1 focus:ring-lu-cobalt focus:border-lu-cobalt";
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between border-b pb-4">
-        <h1 className="text-2xl font-bold text-slate-800">
-          Admin Control Center
-        </h1>
+    <div className="max-w-7xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-lu-border pb-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-lu-cobalt">
+            Admin Control Center
+          </h1>
+          <span className="lu-gold-rule mt-2" />
+        </div>
         <div className="flex gap-2">
           <button
+            type="button"
             onClick={() => setActiveTab("taxonomy")}
-            className={`px-4 py-2 rounded-lg font-medium text-sm transition ${
+            className={`px-4 py-2 rounded-[2px] border text-xs font-bold uppercase tracking-wider transition-colors ${
               activeTab === "taxonomy"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                ? "bg-lu-cobalt border-lu-navy text-white"
+                : "bg-white border-lu-border-strong text-lu-ink hover:border-lu-cobalt hover:text-lu-cobalt"
             }`}
           >
             Taxonomy Maintenance
           </button>
           {currentUser?.role === "admin" && (
             <button
+              type="button"
               onClick={() => setActiveTab("roles")}
-              className={`px-4 py-2 rounded-lg font-medium text-sm transition ${
+              className={`px-4 py-2 rounded-[2px] border text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === "roles"
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-lu-cobalt border-lu-navy text-white"
+                  : "bg-white border-lu-border-strong text-lu-ink hover:border-lu-cobalt hover:text-lu-cobalt"
               }`}
             >
               Role Delegation (RBAC)
@@ -179,137 +191,145 @@ export default function AdminTaxonomyDashboard({ currentUser }) {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50 text-red-700 rounded-lg text-sm">
+        <div className="p-3 bg-red-50 border-l-4 border-lu-crimson text-lu-crimson text-sm">
           {error}
         </div>
       )}
 
       {activeTab === "taxonomy" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Categories Management */}
-          <section className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-            <h2 className="text-lg font-semibold text-slate-800">Categories</h2>
+          <section className="bg-white border border-lu-border">
+            <div className="bg-lu-cobalt text-white px-5 py-3.5">
+              <h2 className="text-base font-semibold">Categories</h2>
+            </div>
 
-            <form onSubmit={handleAddCategory} className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Category Name"
-                value={newCatName}
-                onChange={(e) => setNewCatName(e.target.value)}
-                className="flex-1 px-3 py-2 border rounded-lg text-sm"
-              />
-              <input
-                type="text"
-                placeholder="Category Code"
-                value={newCatCode}
-                onChange={(e) => setNewCatCode(e.target.value)}
-                className="w-28 px-3 py-2 border rounded-lg text-sm"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
-              >
-                Add Category
-              </button>
-            </form>
-
-            <ul className="divide-y divide-slate-100">
-              {categories.map((cat) => (
-                <li
-                  key={cat.id}
-                  className="py-3 flex items-center justify-between text-sm"
+            <div className="p-5 space-y-4">
+              <form onSubmit={handleAddCategory} className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Category Name"
+                  value={newCatName}
+                  onChange={(e) => setNewCatName(e.target.value)}
+                  className={`flex-1 ${inputClasses}`}
+                />
+                <input
+                  type="text"
+                  placeholder="Category Code"
+                  value={newCatCode}
+                  onChange={(e) => setNewCatCode(e.target.value)}
+                  className={`w-28 ${inputClasses}`}
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-lu-cobalt text-white text-xs font-bold uppercase tracking-wider border border-lu-navy rounded-[2px] hover:bg-lu-navy transition-colors"
                 >
-                  <div>
-                    <span className="font-medium text-slate-800">
-                      {cat.name}
-                    </span>
-                    <span className="ml-2 text-xs text-slate-400">
-                      ({cat.code})
-                    </span>
-                  </div>
-                  <button
-                    onClick={() =>
-                      handleToggleCategoryActive(cat.id, cat.is_active)
-                    }
-                    className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                      cat.is_active
-                        ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-                    }`}
+                  Add Category
+                </button>
+              </form>
+
+              <ul className="divide-y divide-lu-border">
+                {categories.map((cat) => (
+                  <li
+                    key={cat.id}
+                    className="py-3 flex items-center justify-between text-sm"
                   >
-                    {cat.is_active ? "Active" : "Inactive"}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    <div>
+                      <span className="font-semibold text-lu-ink">
+                        {cat.name}
+                      </span>
+                      <span className="ml-2 text-xs text-lu-muted">
+                        ({cat.code})
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleToggleCategoryActive(cat.id, cat.is_active)
+                      }
+                      className={`px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border rounded-[2px] transition-colors ${
+                        cat.is_active
+                          ? "bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100"
+                          : "bg-lu-bg text-lu-muted border-lu-border-strong hover:bg-lu-border"
+                      }`}
+                    >
+                      {cat.is_active ? "Active" : "Inactive"}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           {/* Departments Management */}
-          <section className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-            <h2 className="text-lg font-semibold text-slate-800">
-              Departments
-            </h2>
+          <section className="bg-white border border-lu-border">
+            <div className="bg-lu-navy text-white px-5 py-3.5">
+              <h2 className="text-base font-semibold">Departments</h2>
+            </div>
 
-            <form onSubmit={handleAddDepartment} className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Dept Code (e.g. COMP)"
-                value={newDeptCode}
-                onChange={(e) => setNewDeptCode(e.target.value)}
-                className="w-36 px-3 py-2 border rounded-lg text-sm"
-              />
-              <input
-                type="text"
-                placeholder="Department Name"
-                value={newDeptName}
-                onChange={(e) => setNewDeptName(e.target.value)}
-                className="flex-1 px-3 py-2 border rounded-lg text-sm"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
-              >
-                Add Dept
-              </button>
-            </form>
-
-            <ul className="divide-y divide-slate-100">
-              {departments.map((dept) => (
-                <li
-                  key={dept.id}
-                  className="py-3 flex items-center justify-between text-sm"
+            <div className="p-5 space-y-4">
+              <form onSubmit={handleAddDepartment} className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Dept Code (e.g. COMP)"
+                  value={newDeptCode}
+                  onChange={(e) => setNewDeptCode(e.target.value)}
+                  className={`w-36 ${inputClasses}`}
+                />
+                <input
+                  type="text"
+                  placeholder="Department Name"
+                  value={newDeptName}
+                  onChange={(e) => setNewDeptName(e.target.value)}
+                  className={`flex-1 ${inputClasses}`}
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-lu-cobalt text-white text-xs font-bold uppercase tracking-wider border border-lu-navy rounded-[2px] hover:bg-lu-navy transition-colors"
                 >
-                  <div>
-                    <span className="font-semibold text-slate-700 mr-2">
-                      [{dept.code}]
-                    </span>
-                    <span className="text-slate-800">{dept.name}</span>
-                  </div>
-                  <button
-                    onClick={() =>
-                      handleToggleDeptActive(dept.id, dept.is_active)
-                    }
-                    className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                      dept.is_active
-                        ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-                    }`}
+                  Add Dept
+                </button>
+              </form>
+
+              <ul className="divide-y divide-lu-border">
+                {departments.map((dept) => (
+                  <li
+                    key={dept.id}
+                    className="py-3 flex items-center justify-between text-sm"
                   >
-                    {dept.is_active ? "Active" : "Inactive"}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    <div>
+                      <span className="font-bold text-lu-cobalt mr-2">
+                        [{dept.code}]
+                      </span>
+                      <span className="text-lu-ink">{dept.name}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleToggleDeptActive(dept.id, dept.is_active)
+                      }
+                      className={`px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border rounded-[2px] transition-colors ${
+                        dept.is_active
+                          ? "bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100"
+                          : "bg-lu-bg text-lu-muted border-lu-border-strong hover:bg-lu-border"
+                      }`}
+                    >
+                      {dept.is_active ? "Active" : "Inactive"}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </div>
       )}
 
       {activeTab === "roles" && currentUser?.role === "admin" && (
-        <section className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm max-w-xl space-y-4">
-          <h2 className="text-lg font-semibold text-slate-800">
+        <section className="bg-white border border-lu-border border-t-4 border-t-lu-cobalt p-6 max-w-xl space-y-4">
+          <h2 className="text-lg font-bold text-lu-cobalt">
             User Role Delegation
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-lu-muted leading-relaxed">
             Promote standard student accounts to Moderator status to delegate
             moderation queue access without sharing system administration
             privileges.
@@ -317,7 +337,7 @@ export default function AdminTaxonomyDashboard({ currentUser }) {
 
           <form onSubmit={handleRoleUpdate} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5">
                 Target User UUID
               </label>
               <input
@@ -325,18 +345,18 @@ export default function AdminTaxonomyDashboard({ currentUser }) {
                 placeholder="e.g. 123e4567-e89b-12d3-a456-426614174000"
                 value={targetUserId}
                 onChange={(e) => setTargetUserId(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg text-sm"
+                className={`w-full ${inputClasses}`}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-lu-ink mb-1.5">
                 Assign Role
               </label>
               <select
                 value={selectedRole}
                 onChange={(e) => setSelectedRole(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg text-sm bg-white"
+                className={`w-full ${inputClasses}`}
               >
                 <option value="moderator">Moderator</option>
                 <option value="student">Student</option>
@@ -346,7 +366,7 @@ export default function AdminTaxonomyDashboard({ currentUser }) {
 
             <button
               type="submit"
-              className="w-full py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
+              className="w-full py-2.5 bg-lu-cobalt text-white text-xs font-bold uppercase tracking-wider border border-lu-navy rounded-[2px] hover:bg-lu-navy transition-colors"
             >
               Update User Role
             </button>
@@ -354,7 +374,11 @@ export default function AdminTaxonomyDashboard({ currentUser }) {
 
           {roleMessage && (
             <div
-              className={`p-3 rounded-lg text-sm ${roleMessage.startsWith("Success") ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}
+              className={`p-3 border-l-4 text-sm ${
+                roleMessage.startsWith("Success")
+                  ? "bg-emerald-50 border-lu-laurel text-emerald-900"
+                  : "bg-red-50 border-lu-crimson text-lu-crimson"
+              }`}
             >
               {roleMessage}
             </div>
